@@ -262,13 +262,13 @@ namespace FileAcq_Proto.Views
                     DeselectedFiles.Files.Find(f => f.Filename == node.Path).Selected = false;
                 }
             }
-        }
+        }`
 
         private void GenerateFacqFile()
         {
-            var scanFile = Path.Combine(SelectedRootPathBox.Text!, $"{ProjectNameBox.Text}_scan.json");
-            var selectedFile = Path.Combine(SelectedRootPathBox.Text!, $"{ProjectNameBox.Text}_selected.json");
-            var deselectedFile = Path.Combine(SelectedRootPathBox.Text!, $"{ProjectNameBox.Text}_deselected.json");
+            var scanFile = Path.Combine(SelectedRootPathBox.Text!, "scan.json");
+            var selectedFile = Path.Combine(SelectedRootPathBox.Text!, "selected.json");
+            var deselectedFile = Path.Combine(SelectedRootPathBox.Text!, "deselected.json");
             var facqFile = Path.Combine(SelectedRootPathBox.Text!, $"{ProjectNameBox.Text}.facq");
             if(Path.Exists(facqFile))
             {
