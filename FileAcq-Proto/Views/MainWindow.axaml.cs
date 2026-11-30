@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
@@ -200,14 +201,16 @@ namespace FileAcq_Proto.Views
 
         private void SaveSelected(Object? sender, RoutedEventArgs e)
         {
-            SelectedFiles = SiegfriedScanResult;
-            DeselectedFiles = SiegfriedScanResult;
+            SelectedFiles = SiegfriedScanResult.Clone();
+            DeselectedFiles = SiegfriedScanResult.Clone();
+
+            //*
             FSBox.Text += $"Saving selected files...\n\n";
             foreach (var node in Nodes)
             {
                 ProcessNode(node);
             }
-            
+
             var selectionInfo = new SelectionInfo
             {
                 SelectorName = "Test Selector",
@@ -219,13 +222,19 @@ namespace FileAcq_Proto.Views
 
             SelectedFiles.Files = SelectedFiles.Files.Where(file => file.Selected).ToList();
             SelectedFiles.SelectionInfo = selectionInfo;
-            var jsonString = JsonSerializer.Serialize(SelectedFiles);
-            SaveJson(jsonString, "selected");
+            SelectedFiles.SelectionInfo.SelectedFileCount = SelectedFiles.Files.Count;
+            var selectedJsonString = JsonSerializer.Serialize(SelectedFiles);
+            SaveJson(selectedJsonString, "selected");
 
             DeselectedFiles.Files = DeselectedFiles.Files.Where(file => file.Selected == false).ToList();
             DeselectedFiles.SelectionInfo = selectionInfo;
-            jsonString = JsonSerializer.Serialize(DeselectedFiles);
-            SaveJson(jsonString, "deselected");           
+            var deselectedJsonString = JsonSerializer.Serialize(DeselectedFiles);
+            SaveJson(deselectedJsonString, "deselected");
+
+            GenerateFacqFile();
+            FSBox.Text += $"Saved selected files to {SelectedRootPathBox.Text}.facq.\n\n";
+            FSBox.CaretIndex = FSBox.Text.Length;
+
 
         }
 
@@ -249,6 +258,25 @@ namespace FileAcq_Proto.Views
                 }
             }
         }
-    }
 
+        private void GenerateFacqFile()
+        {
+            var originalScanFile = Path.Combine(SelectedRootPathBox.Text, $"{ProjectNameBox.Text}_scan.json");
+            var selectedFile = Path.Combine(SelectedRootPathBox.Text, $"{ProjectNameBox.Text}_selected.json");
+            var deselectedFile = Path.Combine(SelectedRootPathBox.Text, $"{ProjectNameBox.Text}_deselected.json");
+            var facqFile = Path.Combine(SelectedRootPathBox.Text, $"{ProjectNameBox.Text}.facq");
+            if(Path.Exists(facqFile))
+            {
+                FSBox.Text += $"Deleting existing facq file: {facqFile}\n";
+                FSBox.CaretIndex = FSBox.Text.Length;
+                File.Delete(facqFile);
+            }
+            using (ZipArchive zip = ZipFile.Open(facqFile, ZipArchiveMode.Create))
+            {
+                zip.CreateEntryFromFile(originalScanFile, Path.GetFileName(originalScanFile), CompressionLevel.Optimal);
+                zip.CreateEntryFromFile(selectedFile, Path.GetFileName(selectedFile), CompressionLevel.Optimal);
+                zip.CreateEntryFromFile(deselectedFile, Path.GetFileName(deselectedFile), CompressionLevel.Optimal);
+            }
+        }
+    }
 }

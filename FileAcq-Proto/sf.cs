@@ -25,6 +25,19 @@ public class SiegfriedResult
 
     [JsonPropertyName("files")]
     public List<ScannedFile> Files { get; set; } = new();
+
+    public SiegfriedResult Clone()
+    {
+        var clone = new SiegfriedResult();
+        clone.Siegfried = this.Siegfried;
+        clone.Scandate = this.Scandate;
+        clone.Signature = this.Signature;
+        clone.Created = this.Created;
+        clone.Identifiers = this.Identifiers;
+        clone.SelectionInfo = this.SelectionInfo;
+        clone.Files = this.Files;
+        return clone;
+    }
 }
 
 public class Identifier
@@ -52,6 +65,9 @@ public class  SelectionInfo
 
     [JsonPropertyName("hostname")]
     public string Hostname { get; set; }
+
+    [JsonPropertyName("selectedfilecount")]
+    public int SelectedFileCount { get; set; }
 }
 
 public class ScannedFile
