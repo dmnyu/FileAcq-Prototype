@@ -34,6 +34,11 @@ namespace FileAcq_Proto.Views
             InitializeComponent();
         }
 
+        private void ExitApp(object? sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
         private async void UpdateSiegfried(object? sender, RoutedEventArgs e)
         {
             FSBox.Text += $"Updating Siegfried...\n\n";
@@ -91,7 +96,7 @@ namespace FileAcq_Proto.Views
             }
 
 
-            FSBox.Text = $"Processing directory: {SelectedRootPath}\n\n";
+            FSBox.Text = $"Processing directory: {SelectedRootPath}\n";
             ProcessStartInfo processStart = new ProcessStartInfo
             {
                 FileName = sfPath,
@@ -205,7 +210,7 @@ namespace FileAcq_Proto.Views
             DeselectedFiles = SiegfriedScanResult.Clone();
 
             //*
-            FSBox.Text += $"Saving selected files...\n\n";
+            FSBox.Text += $"Saving selected files...\n";
             foreach (var node in Nodes)
             {
                 ProcessNode(node);
@@ -261,10 +266,10 @@ namespace FileAcq_Proto.Views
 
         private void GenerateFacqFile()
         {
-            var originalScanFile = Path.Combine(SelectedRootPathBox.Text, $"{ProjectNameBox.Text}_scan.json");
-            var selectedFile = Path.Combine(SelectedRootPathBox.Text, $"{ProjectNameBox.Text}_selected.json");
-            var deselectedFile = Path.Combine(SelectedRootPathBox.Text, $"{ProjectNameBox.Text}_deselected.json");
-            var facqFile = Path.Combine(SelectedRootPathBox.Text, $"{ProjectNameBox.Text}.facq");
+            var scanFile = Path.Combine(SelectedRootPathBox.Text!, $"{ProjectNameBox.Text}_scan.json");
+            var selectedFile = Path.Combine(SelectedRootPathBox.Text!, $"{ProjectNameBox.Text}_selected.json");
+            var deselectedFile = Path.Combine(SelectedRootPathBox.Text!, $"{ProjectNameBox.Text}_deselected.json");
+            var facqFile = Path.Combine(SelectedRootPathBox.Text!, $"{ProjectNameBox.Text}.facq");
             if(Path.Exists(facqFile))
             {
                 FSBox.Text += $"Deleting existing facq file: {facqFile}\n";
@@ -273,9 +278,14 @@ namespace FileAcq_Proto.Views
             }
             using (ZipArchive zip = ZipFile.Open(facqFile, ZipArchiveMode.Create))
             {
-                zip.CreateEntryFromFile(originalScanFile, Path.GetFileName(originalScanFile), CompressionLevel.Optimal);
+                zip.CreateEntryFromFile(scanFile, Path.GetFileName(scanFile), CompressionLevel.Optimal);
                 zip.CreateEntryFromFile(selectedFile, Path.GetFileName(selectedFile), CompressionLevel.Optimal);
                 zip.CreateEntryFromFile(deselectedFile, Path.GetFileName(deselectedFile), CompressionLevel.Optimal);
+            }
+
+            foreach (var path in new List<string>(){ scanFile, selectedFile, deselectedFile })
+            {
+                File.Delete(path);
             }
         }
     }
