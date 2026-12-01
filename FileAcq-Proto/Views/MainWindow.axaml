@@ -12,8 +12,6 @@
 		WindowState="Maximized">
 
 	<Design.DataContext>
-		<!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
 		<vm:MainWindowViewModel/>
 	</Design.DataContext>
 
@@ -24,57 +22,20 @@
 	</Window.Resources>
 
 	<!-- Begginning of Layout -->
-	<Grid RowDefinitions="auto,*,*" Margin="15">
-		
-		
+	<Grid RowDefinitions="auto" Margin="15">
+
+
 		<!-- Title -->
 		<Border Grid.Row="0" Padding="10" CornerRadius="8">
 			<StackPanel Spacing="10">
 				<TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
-				<!-- Project Name -->
-				<Grid ColumnDefinitions="Auto,*">
-					<TextBlock Text="Project:" VerticalAlignment="Center" Grid.Column="0"/>
-
-					<TextBox Name="ProjectNameBox"
-							 Margin="6,0,0,0"
-							 HorizontalAlignment="Stretch"
-							 Background="#FFFFFF"
-							 Watermark="Enter project name..."
-							 Grid.Column="1"/>
-				</Grid>
-				
-				<!-- Directory Picker -->
-				<Grid ColumnDefinitions="Auto,*">
-					<Button Content="Browse" Click="PickRootDirectory" Background="#CCCCCC" Grid.Column="0"/>
-					<TextBox Name="SelectedRootPathBox" Margin="6,0,0,0" HorizontalAlignment="Stretch" Grid.Column="1" Background="#FFFFFF"/>
-				</Grid>
-			
-
-				<!-- Actions -->
-				<Grid ColumnDefinitions="*,*,*,*">
-					<Button Content="Render File System" Click="RenderFileSystem" Background="#CCCCCC" Grid.Column="0"/>
-					<Button Content="Update Siegfried" Click="UpdateSiegfried" Background="#CCCCCC" Grid.Column="2"/>
-					<Button Content="Save Selected Files" Click="SaveSelected" Background="#CCCCCC" Grid.Column="1"/>
-					<Button Content="Exit" Click="ExitApp" Background="#CCCCCC" Grid.Column="3"/>
+				<Grid ColumnDefinitions="auto,auto,auto">
+					<Button Grid.Column="0" Content="File System Scan" Click="OpenScanWindow"/>
+					<Button Grid.Column="1" Content="View Project"/>
+					<Button Grid.Column="2" Content="About"/>	
 				</Grid>
 			</StackPanel>
 		</Border>
-		
-		<!-- Node Tree-->
-		<Border Grid.Row="1" Padding="8" CornerRadius="8" Background="#E8E8E8">
-			<Grid RowDefinitions="Auto, *">
-				<TextBlock Grid.Row="0" Text="File System"/>
-				<TreeDataGrid Name="FileTreeGrid"  Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-			</Grid>
-		</Border>
-		
-		<!-- log -->
-		<Border Grid.Row="2">
-			<Grid RowDefinitions="Auto, *">
-				<TextBlock Grid.Row="0" Text="Log"/>
-				<TextBox Name="FSBox" Grid.Row="1" AcceptsReturn="True" IsReadOnly="True" FontFamily="Consolas" Background="#FFFFFF" />
-			</Grid>
-		</Border>
 	</Grid>
 </Window>
+	

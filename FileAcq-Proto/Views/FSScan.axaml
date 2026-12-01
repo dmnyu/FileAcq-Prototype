@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FileAcq_Proto.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:local="using:FileNode"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="FileAcq_Proto.Views.FSScan"
+        x:DataType="vm:FSScanViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="FileAcq_Proto"
+		WindowState="Maximized">
+
+	<Design.DataContext>
+		<vm:FSScanViewModel	/>
+	</Design.DataContext>
+
+	<Window.Resources>
+		<DataTemplate x:Key="SelectTemplate" x:DataType="local:FileSystemNode">
+			<CheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+		</DataTemplate>
+	</Window.Resources>
+
+	<!-- Begginning of Layout -->
+	<Grid RowDefinitions="auto,auto,*,*" Margin="15">
+		<!-- Title -->
+		<Border Grid.Row="0" Padding="10" CornerRadius="8">
+			<StackPanel Spacing="10">
+				<TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+				<Grid ColumnDefinitions="auto,auto,auto">
+					<Button Grid.Column="0" Content="File System Scan"/>
+					<Button Grid.Column="1" Content="View Project"/>
+					<Button Grid.Column="2" Content="About"/>
+				</Grid>
+			</StackPanel>
+		</Border>
+		<Border Grid.Row="1" Padding="10" CornerRadius="8" BorderBrush="Black" BorderThickness="1">
+			<StackPanel>		
+				<!-- Project Name -->
+				<Grid ColumnDefinitions="Auto,*">
+					<TextBlock Text="Project:" VerticalAlignment="Center" Grid.Column="0"/>
+
+					<TextBox Name="ProjectNameBox"
+							 Margin="6,0,0,0"
+							 HorizontalAlignment="Stretch"
+							 Background="#FFFFFF"
+							 Watermark="Enter project name..."
+							 Grid.Column="1"/>
+				</Grid>
+
+				<!-- Directory Picker -->
+				<Grid ColumnDefinitions="Auto,*">
+					<Button Content="Browse" Click="PickRootDirectory" Background="#CCCCCC" Grid.Column="0"/>
+					<TextBox Name="SelectedRootPathBox" Margin="6,0,0,0" HorizontalAlignment="Stretch" Grid.Column="1" Background="#FFFFFF"/>
+				</Grid>
+
+
+				<!-- Actions -->
+				<Grid ColumnDefinitions="*,*,*,*">
+					<Button Content="Render File System" Click="RenderFileSystem" Background="#CCCCCC" Grid.Column="0"/>
+					<Button Content="Update Siegfried" Click="UpdateSiegfried" Background="#CCCCCC" Grid.Column="2"/>
+					<Button Content="Save Selected Files" Click="SaveSelected" Background="#CCCCCC" Grid.Column="1"/>
+					<Button Content="Exit" Click="ExitApp" Background="#CCCCCC" Grid.Column="3"/>
+				</Grid>
+			</StackPanel>
+		</Border>
+
+		<!-- Node Tree-->
+		<Border Grid.Row="2" Padding="8" CornerRadius="8" Background="#E8E8E8">
+			<Grid RowDefinitions="Auto, *">
+				<TextBlock Grid.Row="0" Text="File System"/>
+				<TreeDataGrid Name="FileTreeGrid"  Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+			</Grid>
+		</Border>
+
+		<!-- log -->
+		<Border Grid.Row="3">
+			<Grid RowDefinitions="Auto, *">
+				<TextBlock Grid.Row="0" Text="Log"/>
+				<TextBox Name="FSBox" Grid.Row="1" AcceptsReturn="True" IsReadOnly="True" FontFamily="Consolas" Background="#FFFFFF" />
+			</Grid>
+		</Border>
+	</Grid>
+</Window>
