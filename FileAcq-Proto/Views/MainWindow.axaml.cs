@@ -13,6 +13,7 @@ namespace FileAcq_Proto.Views
         {
             var scanWindow = new FSScan();
             scanWindow.Show();
+            this.Close();
         }
     }
 }

@@ -45,21 +45,22 @@
 							 HorizontalAlignment="Stretch"
 							 Background="#FFFFFF"
 							 Watermark="Enter project name..."
-							 Grid.Column="1"/>
+							 Grid.Column="1"
+							 Text="{Binding ProjectName, Mode=TwoWay}"/>
 				</Grid>
 
 				<!-- Directory Picker -->
 				<Grid ColumnDefinitions="Auto,*">
-					<Button Content="Browse" Click="PickRootDirectory" Background="#CCCCCC" Grid.Column="0"/>
-					<TextBox Name="SelectedRootPathBox" Margin="6,0,0,0" HorizontalAlignment="Stretch" Grid.Column="1" Background="#FFFFFF"/>
+					<Button Content="Browse" Background="#CCCCCC" Grid.Column="0" Command="{Binding PickRootDirectoryCommand}"/>
+					<TextBox Name="SelectedRootPathBox" Margin="6,0,0,0" HorizontalAlignment="Stretch" Grid.Column="1" Background="#FFFFFF" Text="{Binding SelectedRootPath, Mode=TwoWay}"/>
 				</Grid>
 
 
 				<!-- Actions -->
 				<Grid ColumnDefinitions="*,*,*,*">
-					<Button Content="Render File System" Click="RenderFileSystem" Background="#CCCCCC" Grid.Column="0"/>
-					<Button Content="Update Siegfried" Click="UpdateSiegfried" Background="#CCCCCC" Grid.Column="2"/>
-					<Button Content="Save Selected Files" Click="SaveSelected" Background="#CCCCCC" Grid.Column="1"/>
+					<Button Content="Render File System" Command="{Binding RenderFileSystemCommand}" Background="#CCCCCC" Grid.Column="0"/>
+					<Button Content="Update Siegfried" Command="{Binding UpdateSiegfriedCommand}" Background="#CCCCCC" Grid.Column="2"/>
+					<Button Content="Save Selected Files" Command="{Binding SaveSelectedFilesCommand}" Background="#CCCCCC" Grid.Column="1"/>
 					<Button Content="Exit" Click="ExitApp" Background="#CCCCCC" Grid.Column="3"/>
 				</Grid>
 			</StackPanel>
@@ -69,7 +70,7 @@
 		<Border Grid.Row="2" Padding="8" CornerRadius="8" Background="#E8E8E8">
 			<Grid RowDefinitions="Auto, *">
 				<TextBlock Grid.Row="0" Text="File System"/>
-				<TreeDataGrid Name="FileTreeGrid"  Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+				<TreeDataGrid Name="FileTreeGrid"  Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Source="{Binding TreeSource}"/>
 			</Grid>
 		</Border>
 
@@ -77,7 +78,7 @@
 		<Border Grid.Row="3">
 			<Grid RowDefinitions="Auto, *">
 				<TextBlock Grid.Row="0" Text="Log"/>
-				<TextBox Name="FSBox" Grid.Row="1" AcceptsReturn="True" IsReadOnly="True" FontFamily="Consolas" Background="#FFFFFF" />
+				<TextBox Name="FSBox" Grid.Row="1" AcceptsReturn="True" IsReadOnly="True" FontFamily="Consolas" Background="#FFFFFF" Text="{Binding Log, Mode=OneWay}" />
 			</Grid>
 		</Border>
 	</Grid>

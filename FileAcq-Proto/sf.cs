@@ -20,9 +20,6 @@ public class SiegfriedResult
     [JsonPropertyName("identifiers")]
     public List<Identifier> Identifiers { get; set; } = new();
 
-    [JsonPropertyName("selectioninfo")]
-    public SelectionInfo SelectionInfo { get; set; }
-
     [JsonPropertyName("files")]
     public List<ScannedFile> Files { get; set; } = new();
 
@@ -34,7 +31,6 @@ public class SiegfriedResult
         clone.Signature = this.Signature;
         clone.Created = this.Created;
         clone.Identifiers = this.Identifiers;
-        clone.SelectionInfo = this.SelectionInfo;
         clone.Files = this.Files;
         return clone;
     }
@@ -47,27 +43,6 @@ public class Identifier
 
     [JsonPropertyName("details")]
     public string Details { get; set; }
-}
-
-public class  SelectionInfo
-{
-    [JsonPropertyName("selectiondate")]
-    public DateTimeOffset SelectionDate { get; set; }
-
-    [JsonPropertyName("selectorname")]
-    public string SelectorName { get; set; }
-
-    [JsonPropertyName("selectionNote")]
-    public string SelectionNote { get; set; }
-
-    [JsonPropertyName("selectionrootpath")]
-    public string SelectionRootPath { get; set; }
-
-    [JsonPropertyName("hostname")]
-    public string Hostname { get; set; }
-
-    [JsonPropertyName("selectedfilecount")]
-    public int SelectedFileCount { get; set; }
 }
 
 public class ScannedFile
