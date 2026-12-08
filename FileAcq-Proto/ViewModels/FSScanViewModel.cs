@@ -26,10 +26,6 @@ namespace FileAcq_Proto.ViewModels
         private string? _projectName;
         [ObservableProperty]
         private string _log = "";
-        [ObservableProperty]
-        private string _sfHome;
-        [ObservableProperty]
-        private string _sfPath;
         private SiegfriedResult? SiegfriedScanResult;
         private SiegfriedResult? SelectedFiles;
         private SiegfriedResult? UnselectedFiles;
@@ -42,11 +38,9 @@ namespace FileAcq_Proto.ViewModels
         [ObservableProperty]
         private HierarchicalTreeDataGridSource<FileSystemNode>? _treeSource;
 
-        public FSScanViewModel(IFolderPickerService folderPicker)
+        public FSScanViewModel(IFolderPickerService folderPicker, ISiegfriedService siegfriedService)
         {
-            _sfHome = Path.Combine(AppContext.BaseDirectory, "External");
-            _sfPath = Path.Combine(_sfHome, "sf.exe");
-            _siegfriedService = new SiegfriedService(_sfHome, _sfPath);
+            _siegfriedService = siegfriedService;
             _folderPicker = folderPicker;
         }
         
