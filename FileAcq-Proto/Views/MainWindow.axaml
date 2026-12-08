@@ -3,7 +3,7 @@
         xmlns:vm="using:FileAcq_Proto.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-		xmlns:local="using:FileNode"
+		xmlns:models="using:FileAcq_Proto.Models"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="FileAcq_Proto.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -16,7 +16,7 @@
 	</Design.DataContext>
 
 	<Window.Resources>
-		<DataTemplate x:Key="SelectTemplate" x:DataType="local:FileSystemNode">
+		<DataTemplate x:Key="SelectTemplate" x:DataType="models:FileSystemNode">
 			<CheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
 		</DataTemplate>
 	</Window.Resources>

@@ -1,12 +1,11 @@
-﻿using SF;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
-namespace FileNode;
+namespace FileAcq_Proto.Models;
 
 public class FileSystemNode : INotifyPropertyChanged
 {

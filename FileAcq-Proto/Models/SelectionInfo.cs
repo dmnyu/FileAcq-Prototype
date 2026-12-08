@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Text.Json.Serialization;
 
-namespace SelectonMetadata
+namespace FileAcq_Proto.Models
 {
     public class SelectionInfo
     {

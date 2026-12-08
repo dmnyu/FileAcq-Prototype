@@ -2,12 +2,9 @@
 using Avalonia.Controls.Models.TreeDataGrid;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FileNode;
-using SF;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -15,7 +12,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using FileAcq_Proto.Services;
-using SelectonMetadata;
+using FileAcq_Proto.Models;
 
 namespace FileAcq_Proto.ViewModels
 {
@@ -40,6 +37,8 @@ namespace FileAcq_Proto.ViewModels
         private IFolderPickerService _folderPicker;
         private ObservableCollection<FileSystemNode> Nodes { get; set; } = new ObservableCollection<FileSystemNode>();
 
+        private ISiegfriedService _siegfriedService;
+
         [ObservableProperty]
         private HierarchicalTreeDataGridSource<FileSystemNode>? _treeSource;
 
@@ -47,9 +46,10 @@ namespace FileAcq_Proto.ViewModels
         {
             _sfHome = Path.Combine(AppContext.BaseDirectory, "External");
             _sfPath = Path.Combine(_sfHome, "sf.exe");
+            _siegfriedService = new SiegfriedService(_sfHome, _sfPath);
             _folderPicker = folderPicker;
         }
-
+        
         public Dictionary<string, List<ScannedFile>> GetFSAsDictionary(SiegfriedResult sfr)
         {
             var fsDictionary = new Dictionary<string, List<ScannedFile>>();
@@ -73,29 +73,10 @@ namespace FileAcq_Proto.ViewModels
         }
 
         [RelayCommand]
-        private async Task UpdateSiegfried()      
+        private async Task UpdateSiegfriedAsync()      
         {
             Log += "Updating Siegfried...\n\n";
-            ProcessStartInfo processStart = new ProcessStartInfo
-            {
-                FileName = $"{_sfPath}",
-                Arguments = $"-update -home {_sfHome}",          
-                RedirectStandardOutput = true,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                RedirectStandardError = true,
-            };
-
-            Process process = new Process
-            {
-                StartInfo = processStart
-            };
-
-            process.Start();
-            string output = process.StandardOutput.ReadToEnd();
-            string error = process.StandardError.ReadToEnd();
-            process.WaitForExit();
-
+            var (output, error) = await _siegfriedService.UpdateSiegfriedAsync();
             Log += string.IsNullOrEmpty(error)
                 ? $"Siegfried updated successfully.\nOutput: {output}\n"
                 : $"error: {error}\n";
@@ -119,40 +100,14 @@ namespace FileAcq_Proto.ViewModels
 
 
             Log += $"Processing directory: {SelectedRootPath}\n";
-            ProcessStartInfo processStart = new ProcessStartInfo
+            (SiegfriedScanResult, var error) = await _siegfriedService.RunSiegfriedScanAsync(SelectedRootPath);
+
+            if (!string.IsNullOrEmpty(error) || SiegfriedScanResult is null)
             {
-                FileName = SfPath,
-                WorkingDirectory = Path.GetDirectoryName(SfPath)!,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-                CreateNoWindow = true
-            };
-
-            processStart.ArgumentList.Add("-home");
-            processStart.ArgumentList.Add(SfHome);
-            processStart.ArgumentList.Add("-json");
-            processStart.ArgumentList.Add(SelectedRootPath);
-
-            //FSBox.Text += $"Executing command: {processStart.FileName} {processStart.Arguments}\n\n";
-            Process process = new Process
-            {
-                StartInfo = processStart
-            };
-            process.Start();
-            string output = process.StandardOutput.ReadToEnd();
-            string error = process.StandardError.ReadToEnd();
-
-            process.WaitForExit();
-
-            if (string.IsNullOrWhiteSpace(output))
-            {
-                Log += "\nNo JSON output received.";
+                Log += $"\nError: {error}";
                 return;
             }
 
-            //FSBox.Text += output;
-            SiegfriedScanResult = JsonSerializer.Deserialize<SiegfriedResult>(output);
             SetFileAndPath(SiegfriedScanResult);
             string jsonString = JsonSerializer.Serialize(
                 SiegfriedScanResult,
@@ -213,15 +168,6 @@ namespace FileAcq_Proto.ViewModels
                 ProcessNode(node);
             }
 
-            var selectionInfo = new SelectionInfo
-            {
-                SelectorName = "Test Selector",
-                SelectionDate = DateTimeOffset.Now,
-                SelectionNote = "Selected files from the scan",
-                SelectionRootPath = SelectedRootPath,
-                Hostname = Environment.MachineName
-            };
-
             SelectedFiles.Files = SelectedFiles.Files.Where(file => file.Selected).ToList();
 
             var selectedJsonString = JsonSerializer.Serialize(SelectedFiles);
@@ -231,8 +177,7 @@ namespace FileAcq_Proto.ViewModels
             var unselectedJsonString = JsonSerializer.Serialize(UnselectedFiles);
             SaveJson(unselectedJsonString, "unselected");
 
-
-            var SelectionInfo = new SelectionInfo
+            var selectionInfo = new SelectionInfo
             {
                 SelectorName = "Test Selector",
                 SelectionDate = DateTimeOffset.Now,
@@ -241,7 +186,8 @@ namespace FileAcq_Proto.ViewModels
                 Hostname = Environment.MachineName,
                 SelectedFileCount = SelectedFiles.Files.Count
             };
-            var selectionInfoJsonString = JsonSerializer.Serialize(SelectionInfo);
+
+            var selectionInfoJsonString = JsonSerializer.Serialize(selectionInfo);
             SaveJson(selectionInfoJsonString, "selection_metadata");
 
 
