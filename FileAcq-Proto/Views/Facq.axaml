@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:vm="using:FileAcq_Proto.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="FileAcq_Proto.Views.Facq"
+		x:DataType="vm:FacqViewModel"
+        Title="Facq"
+		WindowState="Maximized">
+
+	<Design.DataContext>
+		<vm:FacqViewModel/>
+	</Design.DataContext>
+
+	<Grid RowDefinitions="auto" Margin="15">
+
+
+		<!-- Title -->
+		<Border Grid.Row="0" Padding="10" CornerRadius="8">
+			<StackPanel Spacing="10">
+				<Grid ColumnDefinitions="auto,auto">
+					<TextBlock Grid.Column="0" Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+					<Button Grid.Column="1" Content="Close" Click="CloseViewer"/>
+				</Grid>
+			</StackPanel>
+		</Border>
+	</Grid>
+</Window>

@@ -15,12 +15,6 @@
 		<vm:MainWindowViewModel/>
 	</Design.DataContext>
 
-	<Window.Resources>
-		<DataTemplate x:Key="SelectTemplate" x:DataType="models:FileSystemNode">
-			<CheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-		</DataTemplate>
-	</Window.Resources>
-
 	<!-- Begginning of Layout -->
 	<Grid RowDefinitions="auto" Margin="15">
 
@@ -28,11 +22,12 @@
 		<!-- Title -->
 		<Border Grid.Row="0" Padding="10" CornerRadius="8">
 			<StackPanel Spacing="10">
-				<TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-				<Grid ColumnDefinitions="auto,auto,auto">
-					<Button Grid.Column="0" Content="File System Scan" Click="OpenScanWindow"/>
-					<Button Grid.Column="1" Content="View Project"/>
-					<Button Grid.Column="2" Content="About"/>	
+				<Grid ColumnDefinitions="auto,auto,auto,auto,auto">
+					<TextBlock Grid.Column="0" Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+					<Button Grid.Column="1" Content="File System Scan" Click="OpenScanWindow"/>
+					<Button Grid.Column="2" Content="View Project" Click="OpenViewWindow"/>
+					<Button Grid.Column="3" Content="About"/>
+					<Button Grid.Column="4" Content="Exit" Click="ExitApp"/>
 				</Grid>
 			</StackPanel>
 		</Border>
